@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirigiendo... CASACOR Bolivia</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #FAFAFA;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #222;
+    }
+    .branding {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 0 20px;
+    }
+    .title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin: 0 0 8px 0;
+    }
+    .subtitle {
+      font-size: 14px;
+      font-weight: 300;
+      color: #666;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .date {
+      font-size: 11px;
+      font-weight: 700;
+      color: #C44C4C; /* Color de acento rojo/tierra */
+      margin-top: 12px;
+      letter-spacing: 1px;
+    }
+
+    /* Loader ultraliviano CSS */
+    .lds-ellipsis {
+      display: inline-block;
+      position: relative;
+      width: 80px;
+      height: 80px;
+    }
+    .lds-ellipsis div {
+      position: absolute;
+      top: 33px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #333; 
+      animation-timing-function: cubic-bezier(0, 1, 1, 0);
+    }
+    .lds-ellipsis div:nth-child(1) { left: 8px; animation: lds-ellipsis1 0.6s infinite; }
+    .lds-ellipsis div:nth-child(2) { left: 8px; animation: lds-ellipsis2 0.6s infinite; background: #C44C4C; } /* Un punto con color de acento */
+    .lds-ellipsis div:nth-child(3) { left: 32px; animation: lds-ellipsis2 0.6s infinite; }
+    .lds-ellipsis div:nth-child(4) { left: 56px; animation: lds-ellipsis3 0.6s infinite; }
+    
+    @keyframes lds-ellipsis1 { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+    @keyframes lds-ellipsis3 { 0% { transform: scale(1); } 100% { transform: scale(0); } }
+    @keyframes lds-ellipsis2 { 0% { transform: translate(0, 0); } 100% { transform: translate(24px, 0); } }
+  </style>
+</head>
+<body>
+
+  <div class="branding">
+    <div class="title">CASACOR</div>
+    <div class="subtitle">Mente y Corazón • Bolivia</div>
+    <div class="date">13 DE MAYO AL 20 DE JUNIO</div>
+  </div>
+
+  <div class="lds-ellipsis"><div></div><div></div><div></div><div></div></div>
+
+  <script>
+    // IMPORTANTE: REEMPLAZA ESTO CON LA URL DE TU APPS SCRIPT
+    const AS_URL_BASE = "URL_DE_TU_APPS_SCRIPT";
+
+    var url = document.location.href;
+    var k = url.substr(url.lastIndexOf("k=")+2);
+
+    if(k && url.includes("?k=")) {
+      fetch(AS_URL_BASE + "?k=" + k)
+        .then(r => r.text())
+        .then(finalUrl => {
+          if(finalUrl) {
+            document.location.replace(finalUrl);
+          }
+        })
+        .catch(err => console.error("Error en la redirección:", err));
+    }
+  </script>
+</body>
+</html>
